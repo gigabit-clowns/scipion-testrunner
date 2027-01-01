@@ -38,5 +38,5 @@ def get_test_config(file_path: str) -> tuple[list[str], dict, dict]:
         logger.log_error(f"ERROR: Permission denied to open file '{file_path}'.")
     except json.JSONDecodeError as e:
         logger.log_error(f"ERROR: Invalid JSON format in file '{file_path}':\n{e}")
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
         logger.log_error(f"An unexpected error occurred:\n{e}")
